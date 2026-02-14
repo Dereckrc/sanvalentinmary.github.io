@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para mi cosita hermosa 💖</title>
+
+<link rel="icon" href="icono.ico">
+
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:auto;
+    padding: 18px 0;
+  }
+  .card{
+    background:#ffffffee;
+    padding:22px 18px;
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+    width:min(520px,92vw);
+  }
+  .photo{
+    width:100%;
+    max-height:260px;
+    object-fit:cover;
+    border-radius:18px;
+    margin-bottom:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+  }
+  h1{ font-size:24px; margin: 10px 0 8px; }
+  p{ font-size:16px; margin: 0 0 14px; }
+  .emoji{ font-size:44px; margin: 8px 0; }
+
+  .btns{ display:flex; gap:15px; justify-content:center; flex-wrap:wrap; }
+  button{
+    border:none;
+    padding:14px 18px;
+    border-radius:15px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.2s;
+    min-width:130px;
+  }
+  #yes{ background:#ff3b7b; color:white; }
+  #no{ background:white; border:1px solid #ccc; }
+  button:hover{ transform:scale(1.05); }
+
+  .hidden{ display:none; }
+
+  .confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:16px;
+    animation:fall linear forwards;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <img src="FOTO.jpg" class="photo" alt="Nosotros">
+
+  <div class="emoji">💞</div>
+  <h1>Para ti, mi cosita hermosa</h1>
+  <p>Gracias por cada momento que hemos vivido juntos 🥰</p>
+
+  <div class="emoji">💖</div>
+  <h1 id="title">Feliz San Valentín, mi cosita hermosa</h1>
+  <p id="subtitle">¿Seguimos creando recuerdos bonitos juntos? ✨</p>
+
+  <div class="btns" id="buttons">
+    <button id="yes">Sí obvio 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="emoji">🥹💘</div>
+    <h1>Sabía que dirías que sí ❤️</h1>
+    <p>Mary, gracias por todo lo que hemos vivido y lo que nos falta.  
+    Eres mi cosita hermosa hoy y siempre 💕</p>
+  </div>
+</div>
+
+<script>
+  const title = document.getElementById("title");
+  const subtitle = document.getElementById("subtitle");
+  const yesBtn = document.getElementById("yes");
+  const noBtn  = document.getElementById("no");
+  const buttons = document.getElementById("buttons");
+  const result = document.getElementById("result");
+
+  const noMessages = [
+    {t:"¿No? 🥺", s:"¿Después de todo lo bonito que hemos pasado juntos?"},
+    {t:"¿Estás segura? 💭", s:"Hemos creado recuerdos tan lindos..."},
+    {t:"Piénsalo otra vez 💞", s:"Mira todo lo que hemos superado juntos"},
+    {t:"Oye… 🥹", s:"Nuestra historia apenas empieza"},
+    {t:"Última oportunidad 😭", s:"Quiero seguir creando recuerdos contigo"},
+    {t:"Ya pues mi amor 😅", s:"Di que sí otra vez, como el primer día 💖"}
+  ];
+
+  let noCount = 0, yesScale = 1, noScale = 1;
+
+  function updateScale(){
+    yesBtn.style.transform = `scale(${yesScale})`;
+    noBtn.style.transform  = `scale(${noScale})`;
+  }
+
+  yesBtn.onclick = () => {
+    buttons.classList.add("hidden");
+    result.classList.remove("hidden");
+    confetti();
+  };
+
+  noBtn.onclick = () => {
+    const msg = noMessages[Math.min(noCount, noMessages.length-1)];
+    title.textContent = msg.t;
+    subtitle.textContent = msg.s;
+
+    noCount++;
+    yesScale += 0.15;
+    noScale -= 0.12;
+    if(noScale < 0.35) noScale = 0.35;
+    updateScale();
+  };
+
+  function confetti(){
+    for(let i=0;i<120;i++){
+      const c=document.createElement("div");
+      c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+      c.style.background=`hsl(${Math.random()*360},90%,60%)`;
+      c.style.animationDuration=(2+Math.random()*2)+"s";
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4000);
+    }
+  }
+</script>
+
+</body>
+</html>
